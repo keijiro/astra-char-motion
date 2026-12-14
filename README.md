@@ -81,10 +81,11 @@ In the second session (`d6e6919`), Codex first held the running speed at
 4.5 m/s and lengthened each step from 1.25 m to 1.65 m. That gave the robot
 more time to extend the trailing leg and lift the opposite knee.
 
-##### Visual feedback and measurements
+##### Reviewing still frames and measurements
 
-Codex captured sequences of poses in Play mode, compared the side view with
-the player's rear view, then changed the C# code and repeated the tests.
+Codex used still images for visual review. It compared screenshots taken
+in Unity Play mode from the side and from the player's view behind the robot,
+then adjusted the C# code and repeated the tests.
 
 - **Punch silhouette.** From behind, the torso hid the punching arm, and
   the feet barely moved from their standing positions. Codex shifted the
@@ -97,10 +98,16 @@ the player's rear view, then changed the C# code and repeated the tests.
   angle as the leg straightened. Easing the last few centimeters of extension
   roughly halved that change in the next test.
 
-Codex then recorded a sequence of running, jumping, repeated punches, backward
-steps, and turns. Reviewing the transitions revealed a brief knee pop just
-after landing. Codex fixed it by keeping the descent pose as the robot
-blended into ground contact.
+Codex then rendered a sequence of running, jumping, repeated punches,
+backward steps, and turns at 60 fps. To inspect the landing, it used FFmpeg
+to select every other frame from 199 through 229 and arrange the 16 frames
+in a 4 × 4 grid on a single PNG. The knee briefly popped up after touchdown.
+Codex fixed this by preserving the descent pose during the transition to
+ground contact.
+
+For a final check of the exported MP4, Codex extracted six frames and
+reviewed them together in a 2 × 3 grid. Only the resulting PNG went into
+the model's context for this check.
 
 #### 3. Increasing movement speed
 
