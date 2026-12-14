@@ -1335,8 +1335,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23f6d0a9d987b4430a48dca3a7796e64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridRobot.RobotController
-  <RunSpeed>k__BackingField: 4.5
-  <BackSpeed>k__BackingField: 1.6
+  <RunSpeed>k__BackingField: 6.75
+  <BackSpeed>k__BackingField: 2.4
   <TurnSpeed>k__BackingField: 160
   <JumpHeight>k__BackingField: 2.35
 --- !u!143 &1713821178
