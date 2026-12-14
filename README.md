@@ -56,9 +56,20 @@ translated here into English.
 > the character and make it playable. Use the on-screen UI as a guide to
 > the controls.
 
-In the first session (`6acade5`), Codex implemented the controls,
-leg IK, and follow camera. It tested the keys in Play mode and inspected
-screenshots to adjust foot contact and camera placement near walls.
+In the first session (`6acade5`), Codex worked through the scene in four steps.
+
+1. **Read the controls.** Codex used the on-screen labels to map the arrow
+   keys, Z, and X to actions, then inspected the existing camera and obstacles.
+2. **Check the rig.** The model origin was at the hips. In the starting pose,
+   the soles were about 1.12 m below the floor. Codex measured the Humanoid
+   bones and aligned the feet with the ground.
+3. **Connect movement and poses.** Codex implemented movement, leg IK, and
+   full-body poses, then layered punches over running and jumping.
+4. **Play through the scene.** Using a virtual keyboard in Unity Play mode,
+   Codex tested simultaneous inputs and jumps onto 1 m and 2 m blocks.
+   Backing into a wall pushed the camera inside the robot. Codex adjusted
+   the follow camera to rise near walls and checked that it returned to its
+   usual position when the robot moved away.
 
 #### 2. Refining the motion
 
@@ -66,16 +77,39 @@ screenshots to adjust foot contact and camera placement near walls.
 > the character scurries around too much and looks pretty lame. Please make
 > the movements look cool and powerful, like those of an action game hero.
 
-In the second session (`d6e6919`), Codex reviewed frame sequences from the
-side and rear, measured knee motion and fist-to-knee clearance, and adjusted
-the curves and poses.
+In the second session (`d6e6919`), Codex first held the running speed at
+4.5 m/s and lengthened each step from 1.25 m to 1.65 m. That gave the robot
+more time to extend the trailing leg and lift the opposite knee.
+
+##### Visual feedback and measurements
+
+Codex captured sequences of poses in Play mode, compared the side view with
+the player's rear view, then changed the C# code and repeated the tests.
+
+- **Punch silhouette.** From behind, the torso hid the punching arm, and
+  the feet barely moved from their standing positions. Codex shifted the
+  robot's weight through the feet and hips and adjusted the paths of the
+  elbow and the hand pulling back.
+- **Arm swing.** During a run, the fist passed close to the knee on the
+  same side. After Codex moved the arm swing outside the thigh, the minimum
+  distance measured during the test increased from about **4 cm to 21 cm**.
+- **Knee motion.** Frame-by-frame measurements showed a sudden change in knee
+  angle as the leg straightened. Easing the last few centimeters of extension
+  roughly halved that change in the next test.
+
+Codex then recorded a sequence of running, jumping, repeated punches, backward
+steps, and turns. Reviewing the transitions revealed a brief knee pop just
+after landing. Codex fixed it by keeping the descent pose as the robot
+blended into ground contact.
 
 #### 3. Increasing movement speed
 
 > Please make the character move faster.
 
-In the same session, Codex increased movement speed by 50% and tested the
-result at simulated frame rates of 30, 60, and 120 fps.
+Codex increased forward and backward speeds by 50% and lengthened the running
+step again. At simulated frame rates of 30, 60, and 120 fps, it checked the
+forward speed (6.75 m/s), backward speed (2.4 m/s), and jump height (about
+2.35 m). It also checked that the feet stopped cycling against a wall.
 
 | Running metric | Initial | Revised | Final |
 | --- | ---: | ---: | ---: |
